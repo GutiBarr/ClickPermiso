@@ -1,0 +1,17 @@
+.contenido-principal {
+  padding: 30px;
+  height: calc(100% - 70px);
+}
+
+.caja-contenido {
+  background-color: white;
+  border-radius: 10px;
+  padding: 30px;
+  height: 100%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.caja-contenido h2 {
+  color: #333;
+  margin-top: 0;
+}
