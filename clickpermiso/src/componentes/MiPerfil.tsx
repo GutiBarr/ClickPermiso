@@ -1,3 +1,5 @@
+import FormularioPerfil from './FormularioPerfil';
+
 function MiPerfil() {
   return (
     <div style={{ padding: '30px' }}>
@@ -6,7 +8,7 @@ function MiPerfil() {
           <h2>👤 Editar Mi Perfil</h2>
           <button className="btn-volver" type="button">Volver</button>
         </div>
-        <p>Formulario de perfil - próximamente</p>
+        <FormularioPerfil />
       </div>
     </div>
   );
