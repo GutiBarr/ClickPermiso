@@ -25,7 +25,7 @@ function ContenidoPrincipal(props: PropsContenido) {
       <h2>{titulo}</h2>
       
       {(props.menuSeleccionado === 'diurno' || props.menuSeleccionado === 'vespertino') && (
-        <Formulario />
+        <Formulario turno={props.menuSeleccionado} />
       )}
     </div>
   );
