@@ -1,3 +1,5 @@
+import ListaAusencias from './ListaAusencias';
+
 function MisAusencias() {
   return (
     <div style={{ padding: '30px' }}>
@@ -6,7 +8,7 @@ function MisAusencias() {
           <h2>⚠️ Mis ausencias</h2>
           <button className="btn-volver" type="button">Volver</button>
         </div>
-        <p>Lista de ausencias - próximamente</p>
+        <ListaAusencias />
       </div>
     </div>
   );
