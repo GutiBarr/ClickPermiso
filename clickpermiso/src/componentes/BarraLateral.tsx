@@ -1,53 +1,34 @@
+import { NavLink } from 'react-router-dom';
 import './BarraLateral.css';
 import LogoAlbarregas from "../imagenes/logoAlbarregas.jpg"
 
-interface PropsBarra {
-  menuSeleccionado: string;
-  setMenuSeleccionado: (menu: string) => void;
-}
-
-function BarraLateral(props: PropsBarra) {
+function BarraLateral() {
   return (
     <div className="barra-lateral">
       <div className="logo">
-        <div><img src={LogoAlbarregas} alt="Logo Albarregas" width="150" /></div>
+        <img src={LogoAlbarregas} alt="Logo Albarregas" width="150" />
       </div>
       
       <div className="menu">
-        <button 
-          className={props.menuSeleccionado === 'diurno' ? 'item-menu activo' : 'item-menu'}
-          onClick={() => props.setMenuSeleccionado('diurno')}
-        >
+        <NavLink to="/diurno" className={({ isActive }) => isActive ? 'item-menu activo' : 'item-menu'}>
           📅 Sol. día diurno
-        </button>
+        </NavLink>
         
-        <button 
-          className={props.menuSeleccionado === 'vespertino' ? 'item-menu activo' : 'item-menu'}
-          onClick={() => props.setMenuSeleccionado('vespertino')}
-        >
+        <NavLink to="/vespertino" className={({ isActive }) => isActive ? 'item-menu activo' : 'item-menu'}>
           🕐 Sol. día vespertino
-        </button>
+        </NavLink>
         
-        <button 
-          className={props.menuSeleccionado === 'perfil' ? 'item-menu activo' : 'item-menu'}
-          onClick={() => props.setMenuSeleccionado('perfil')}
-        >
+        <NavLink to="/perfil" className={({ isActive }) => isActive ? 'item-menu activo' : 'item-menu'}>
           👤 Mi Perfil
-        </button>
+        </NavLink>
         
-        <button 
-          className={props.menuSeleccionado === 'solicitados' ? 'item-menu activo' : 'item-menu'}
-          onClick={() => props.setMenuSeleccionado('solicitados')}
-        >
+        <NavLink to="/solicitados" className={({ isActive }) => isActive ? 'item-menu activo' : 'item-menu'}>
           📄 Mis días Solicitados
-        </button>
+        </NavLink>
         
-        <button 
-          className={props.menuSeleccionado === 'ausencias' ? 'item-menu activo' : 'item-menu'}
-          onClick={() => props.setMenuSeleccionado('ausencias')}
-        >
+        <NavLink to="/ausencias" className={({ isActive }) => isActive ? 'item-menu activo' : 'item-menu'}>
           ⚠️ Mis ausencias
-        </button>
+        </NavLink>
       </div>
     </div>
   );

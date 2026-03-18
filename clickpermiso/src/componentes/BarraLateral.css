@@ -19,15 +19,10 @@
 }
 
 .item-menu {
-  width: 100%;
-  padding: 12px 15px;
-  margin-bottom: 8px;
-  border: none;
-  background-color: white;
-  text-align: left;
-  cursor: pointer;
-  border-radius: 8px;
-  font-size: 14px;
+  display: block;
+  text-decoration: none;
+  color: #333;
+  margin-bottom: 16px;
 }
 
 .item-menu:hover {

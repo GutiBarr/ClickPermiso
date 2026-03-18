@@ -2,16 +2,36 @@ import React, { useState } from 'react';
 import Inputs from './Inputs';
 import './Formulario.css';
 
-const Formulario: React.FC = () => {
+interface PropsFormulario {
+  turno: string;
+}
+
+const Formulario: React.FC<PropsFormulario> = ({ turno }) => {
   const [formData, setFormData] = useState({
     diaSolicitado: '',
     telefono: '',
     jornada: '',
-    turno: '',
+    turno: turno,
     horasDocencia: '',
     diasPermiso: '',
     diaRetribuido: false
   });
+
+ const hoy = new Date();
+const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 
+               'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+const formatearFecha = (fecha: string) => {
+  if (!fecha) {
+    return `${hoy.getDate()} de ${meses[hoy.getMonth()]} de ${hoy.getFullYear()}`;
+  }
+  const [dia, mes, anio] = fecha.split('/');
+  const numMes = parseInt(mes) - 1;
+  if (isNaN(numMes) || numMes < 0 || numMes > 11) {
+    return `${hoy.getDate()} de ${meses[hoy.getMonth()]} de ${hoy.getFullYear()}`;
+  }
+  return `${dia} de ${meses[numMes]} de ${anio}`;
+};
 
   const manejarCambio = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -32,7 +52,7 @@ const Formulario: React.FC = () => {
   return (
     <div className="modal-container">
       <div className="modal-header">
-        <h2>📅 Solicitar Día: 23 de abril de 2026</h2>
+        <h2>📅 Solicitar Día: {formatearFecha(formData.diaSolicitado)}</h2>
         <button className="btn-volver" type="button">Volver</button>
       </div>
 
@@ -40,22 +60,24 @@ const Formulario: React.FC = () => {
         <div className="fila-doble">
           <Inputs
             label="Día Solicitado"
-            type="date"
+            type="text"
             name="diaSolicitado"
             value={formData.diaSolicitado}
             onChange={manejarCambio}
-            regex={/.+/}
-            mensajeError="Debes seleccionar una fecha."
+            placeholder="dd/mm/yyyy"
+            regex={/^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/}
+            mensajeError="El formato debe ser dd/mm/yyyy"
           />
 
           <Inputs
             label="Número de Teléfono"
-            type="tel"
+            type="text"
             name="telefono"
             value={formData.telefono}
             onChange={manejarCambio}
-            regex={/^[0-9]{9}$/}
-            mensajeError="El teléfono debe tener 9 dígitos."
+            placeholder="6xxxxxxxx"
+            regex={/^[6789]\d{8}$/}
+            mensajeError="Debe empezar por 6, 7, 8 o 9 y tener 9 dígitos."
           />
         </div>
 
@@ -96,8 +118,8 @@ const Formulario: React.FC = () => {
             name="horasDocencia"
             value={formData.horasDocencia}
             onChange={manejarCambio}
-            regex={/^[0-9]+$/}
-            mensajeError="Introduce un número válido."
+            regex={/^[1-7]$/}
+            mensajeError="Debe ser un número entre 1 y 7."
           />
 
           <Inputs
@@ -106,8 +128,8 @@ const Formulario: React.FC = () => {
             name="diasPermiso"
             value={formData.diasPermiso}
             onChange={manejarCambio}
-            regex={/^[0-9]+$/}
-            mensajeError="Introduce un número válido."
+            regex={/^[1-7]$/}
+            mensajeError="Debe ser un número entre 1 y 7."
           />
         </div>
 

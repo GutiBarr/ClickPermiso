@@ -6,7 +6,7 @@ function Cabecera() {
       <h1>I.E.S Albarregas</h1>
       
       <div className="info-usuario">
-        <span>Hola, Prof. Borja</span>
+        <span>Hola, Prof. Guti</span>
         <button className="boton-salir">Salir</button>
       </div>
     </div>
